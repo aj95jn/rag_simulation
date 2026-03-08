@@ -832,8 +832,26 @@ Finally, the LLM receives the user question plus the retrieved chunks as context
     }
 
     function renderExplain(title, body) {
-      els.explainBox.innerHTML = `<div class="explain-item"><strong>${title}</strong><span class="muted">${body}</span></div>`;
-    }
+  const simpleMap = {
+    1: 'Simple: The system takes the knowledge you provided so it has information to work with.',
+    2: 'Simple: The big text is cut into smaller pieces so the system can search it more easily.',
+    3: 'Simple: Each text piece is turned into numbers that represent its meaning.',
+    4: 'Simple: Those number representations are stored so the system can search them quickly later.',
+    5: 'Simple: The user question is also turned into numbers so it can be compared to the chunks.',
+    6: 'Simple: The system finds which chunks are most similar to the question.',
+    7: 'Simple: The AI reads the best chunks and uses them to produce the final answer.'
+  };
+
+  const simple = simpleMap[state.currentStep] || '';
+
+  els.explainBox.innerHTML = `
+    <div class="explain-item">
+      <strong>${title}</strong>
+      <div class="muted" style="margin-bottom:6px;">${body}</div>
+      ${simple ? `<div style="color:#a5f3fc;font-size:13px;">${simple}</div>` : ''}
+    </div>
+  `;
+}
 
     function renderChunks(chunks, selectedIds = []) {
       if (!chunks.length) {
